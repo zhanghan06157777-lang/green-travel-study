@@ -1,4 +1,4 @@
-export function createStudyTransport({apiUrl,publishableKey,token,fetchImpl=fetch,signal}){
+export function createStudyTransport({apiUrl,publishableKey,batchId,token,fetchImpl=fetch,signal}){
  const base=new URL(apiUrl);
  if(base.protocol!=='https:'||!publishableKey||!/^[a-f0-9]{64}$/.test(token))throw new Error('活动连接配置无效，请联系研究者。');
  return async function api(path,method='GET',data){
@@ -6,6 +6,7 @@ export function createStudyTransport({apiUrl,publishableKey,token,fetchImpl=fetc
   const url=new URL(base);
   const action=requestPath.pathname.endsWith('/claim')?'claim':method==='POST'?'create':method==='PUT'?'save':'load';
   url.searchParams.set('action',action);
+  if(batchId)url.searchParams.set('batch',batchId);
   if(requestPath.searchParams.has('id'))url.searchParams.set('id',requestPath.searchParams.get('id'));
   let response;
   try{response=await fetchImpl(url.href,{method,mode:'cors',credentials:'omit',cache:'no-store',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(25000)]):AbortSignal.timeout(25000),headers:{'Content-Type':'application/json',apikey:publishableKey,'x-study-token':token},body:data?JSON.stringify(data):undefined});}
