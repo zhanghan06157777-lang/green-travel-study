@@ -1,5 +1,5 @@
-import {SCENES,MATCH_RULE} from './litter-scenes.mjs?v=20261208-copy1';
-import {normalizeStroke,matchRegions} from './annotation-geometry.mjs?v=20261208-copy1';
+import {SCENES,MATCH_RULE} from './litter-scenes.mjs?v=20261209-batch3';
+import {normalizeStroke,matchRegions} from './annotation-geometry.mjs?v=20261209-batch3';
 const CONDITIONS=['engagement','completion'];
 const METHODS=['mouse','touch','pen'];
 const time=v=>Number.isFinite(v)&&v>=0;

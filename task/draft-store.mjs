@@ -1,4 +1,4 @@
-import {canResume} from './model.mjs?v=20261208-copy1';import {reconcile} from './recovery.mjs?v=20261208-copy1';
+import {canResume} from './model.mjs?v=20261209-batch3';import {reconcile} from './recovery.mjs?v=20261209-batch3';
 export function createDraftStore({storage,key,writerId=crypto.randomUUID()}){
  const prefix=key+':draft:',own=prefix+writerId;
  const parse=text=>{try{return text?JSON.parse(text):null;}catch{return null;}};

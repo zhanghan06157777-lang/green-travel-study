@@ -1,5 +1,5 @@
-import {esc} from '../task/view.mjs?v=20261208-copy1';import {SCENES} from '../task/litter-scenes.mjs?v=20261208-copy1';import {smoothPath} from '../task/annotation-geometry.mjs?v=20261208-copy1';
-import {renderScenePhoto} from '../task/scene-assets.mjs?v=20261208-copy1';
+import {esc} from '../task/view.mjs?v=20261209-batch3';import {SCENES} from '../task/litter-scenes.mjs?v=20261209-batch3';import {smoothPath} from '../task/annotation-geometry.mjs?v=20261209-batch3';
+import {renderScenePhoto} from '../task/scene-assets.mjs?v=20261209-batch3';
 export const time=v=>v==null?'—':new Date(v).toLocaleString('zh-CN');
 export function renderDetail(detail,{history=true,references=false}={}){
  const s=detail.state;

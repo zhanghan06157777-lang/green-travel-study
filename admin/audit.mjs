@@ -1,4 +1,4 @@
-import {esc} from '../task/view.mjs?v=20261208-copy1';
+import {esc} from '../task/view.mjs?v=20261209-batch3';
 const codePattern=/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{10}$/;
 const statuses={final:'匹配，已结束',unfinished:'匹配，尚未结束',missing:'后台未找到',invalid:'格式异常',backendOnly:'未在本次输入中出现'};
 
